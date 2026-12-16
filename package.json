@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "preview": "serve out -l 4173",
+    "lint": "eslint",
+    "shots:live": "node scripts/capture.mjs --base https://www.fanoosensemble.com --out reference/live --dump",
+    "shots:local": "node scripts/capture.mjs --base http://localhost:4173 --out reference/local",
+    "diff": "node scripts/diff.mjs"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -14,11 +17,16 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/node": "^20",
+    "@types/pngjs": "^6.0.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "serve": "^14.2.8",
     "typescript": "^5"
   }
 }

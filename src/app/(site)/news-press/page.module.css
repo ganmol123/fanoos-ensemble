@@ -1,0 +1,167 @@
+/*
+ * News & Press. This page has its own Framer breakpoints: desktop >= 1204px,
+ * tablet 864-1203.98px, phone <= 863.98px (so 810px renders the phone layout).
+ *
+ * Live structure: the page has a fixed height (1376 / 1600 / 2534px incl. the 94px
+ * header) and the section is 82% (96% on phone) of it, a flex column that centres its
+ * content vertically. The content is taller than the padded box, so it overflows the
+ * 100px padding equally at top and bottom; reproduced here without clipping.
+ */
+.page {
+  background: #000;
+}
+
+.root {
+  position: relative;
+  height: calc(1376px - 94px);
+}
+
+.section {
+  position: relative;
+  left: -0.124583%;
+  width: 100%;
+  height: 1128.32px; /* 82% of 1376 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  padding: 100px 40px;
+  background: #000;
+}
+
+.title {
+  flex: none;
+  width: 285px;
+  height: 64px;
+  font-family: var(--font-albert), "Albert Sans", sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  letter-spacing: -2.4px;
+  line-height: 28px;
+  color: #fff;
+  white-space: pre-wrap;
+}
+
+.grid {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 19px;
+  width: 969px;
+  max-width: 100%;
+}
+
+.card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  width: 269px;
+  height: 210px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow:
+    0 0.796192px 2.38858px -0.625px #0000000d,
+    0 2.41451px 7.24352px -1.25px #0000000d,
+    0 6.38265px 19.148px -1.875px #0000000d,
+    0 20px 60px -2.5px #0000000d;
+}
+
+/* Desktop: checkerboard on three columns, plus the last (centred) card. */
+.card:nth-child(odd),
+.card:nth-child(10) {
+  background: #00008b;
+}
+
+.text {
+  flex: none;
+  width: 209px;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-weight: 500;
+  color: #fff;
+  text-align: center;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.big {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Footer: in the section's column; logo left, copyright centred, no vertical padding. */
+.section .footer {
+  flex: none;
+  width: 1200px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 50px;
+}
+
+/* Tablet (this page's own breakpoint). */
+@media (min-width: 864px) and (max-width: 1203.98px) {
+  .root {
+    height: calc(1600px - 94px);
+  }
+
+  .section {
+    height: 1312px; /* 82% of 1600 */
+  }
+
+  .grid {
+    width: 746px;
+  }
+
+  .card:nth-child(n) {
+    background: none;
+  }
+
+  .card:nth-child(1),
+  .card:nth-child(4),
+  .card:nth-child(5),
+  .card:nth-child(9) {
+    background: #00008b;
+  }
+}
+
+/* Phone (this page's own breakpoint). */
+@media (max-width: 863.98px) {
+  .root {
+    height: calc(2534px - 94px);
+  }
+
+  .section {
+    left: 0;
+    height: 2432.64px; /* 96% of 2534 */
+  }
+
+  .title {
+    width: 238px;
+    height: 51px;
+  }
+
+  .card:nth-child(10) {
+    background: none;
+  }
+
+  .section .footer {
+    padding: 20px 50px;
+  }
+
+  .section .footer img {
+    width: 35px;
+    height: 35px;
+  }
+}

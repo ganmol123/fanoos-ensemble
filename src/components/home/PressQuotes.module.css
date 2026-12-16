@@ -1,0 +1,151 @@
+.section {
+  position: relative;
+  height: 278px;
+  overflow: hidden;
+}
+
+/* 1198px clip window with a soft fade at both ends (desktop). */
+.ticker {
+  width: 1198px;
+  height: 278px;
+  margin: 0 calc((100% - 1198px) / 2); /* stays centred when wider than the viewport */
+  padding: 10px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  height: 258px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-items: center;
+  animation: ticker 40.33s linear infinite;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-2420px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+.card {
+  flex: none;
+  width: 1200px;
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid #222;
+  border-bottom: 1px solid #222;
+  background: #000;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.text {
+  width: 500px;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.7px;
+  color: #fff;
+  text-align: center;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.source img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.source h3 {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  color: rgb(247, 249, 250);
+  white-space: nowrap;
+}
+
+.nydm .content {
+  gap: 29px;
+}
+
+.mtpr .content {
+  gap: 53px;
+}
+
+.stack,
+.phoneBreak {
+  display: none;
+}
+
+/* Phone: static stacked quotes instead of the ticker. */
+@media (max-width: 809.98px) {
+  .section {
+    height: auto;
+  }
+
+  .ticker {
+    display: none;
+  }
+
+  .stack {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack .card {
+    width: 100%;
+  }
+
+  .stack .mtpr {
+    height: 290px;
+  }
+
+  .stack .nydm {
+    height: 380px;
+  }
+
+  .stack .text {
+    width: 295px;
+  }
+
+  .stack .mtpr .content {
+    gap: 29px;
+  }
+
+  .stack .nydm .content {
+    gap: 0;
+  }
+
+  .stack .phoneBreak {
+    display: inline;
+  }
+}

@@ -1,0 +1,94 @@
+/*
+ * Videos. This page has its own Framer breakpoints: desktop >= 1257px, tablet
+ * 868-1256px (same layout as desktop), phone <= 867px (so 810px renders the phone
+ * layout). The live page is absolutely positioned with a fixed height (2530px, phone
+ * 1511px, incl. the 94px header); tops below are live tops minus 94.
+ */
+.page {
+  background: #000;
+}
+
+.root {
+  position: relative;
+  height: calc(2530px - 94px);
+  overflow-x: clip; /* caption 3 pokes 1px past the right edge on narrow phones */
+}
+
+.item {
+  display: contents;
+}
+
+.player {
+  position: absolute;
+  width: 719px;
+  height: 393px;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.caption {
+  position: absolute;
+  width: 719px;
+  height: 31px;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #fff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.item[data-i="1"] .player { top: 32px; left: calc(50.8333% - 359.5px); }
+.item[data-i="2"] .player { top: 573px; left: calc(50.7755% - 359.5px); }
+.item[data-i="3"] .player { top: 1114px; left: calc(49.9592% - 359.5px); }
+.item[data-i="4"] .player { top: 1697px; left: calc(49.8801% - 359.5px); }
+
+.item[data-i="1"] .caption { top: 462px; left: calc(50.7558% - 359.5px); }
+.item[data-i="2"] .caption { top: 1003px; left: calc(50.7558% - 359.5px); }
+.item[data-i="3"] .caption { top: 1544px; left: calc(49.9602% - 359.5px); }
+.item[data-i="4"] .caption { top: 2127px; left: calc(49.9602% - 359.5px); }
+
+/* Footer: full width row; the live page's fixed height cuts 4px off its bottom padding. */
+.root .footer {
+  position: absolute;
+  top: 2211px;
+  left: 0;
+  right: 0;
+  padding: 50px 50px 46px;
+}
+
+/* Phone (this page's own breakpoint). */
+@media (max-width: 867.98px) {
+  .root {
+    height: calc(1511px - 94px);
+  }
+
+  .item[data-i="1"] .player { top: 59px; left: calc(49.7436% - 160.5px); width: 321px; height: 233px; }
+  .item[data-i="2"] .player { top: 348px; left: calc(51.1873% - 158.5px); width: 317px; height: 217px; }
+  .item[data-i="3"] .player { top: 638px; left: calc(50.6596% - 164px); width: 328px; height: 214px; }
+  .item[data-i="4"] .player { top: 939px; left: calc(50.6596% - 164px); width: 328px; height: 216px; }
+
+  .item[data-i="1"] .caption { top: 302px; left: calc(48.0211% - 154.5px); width: 309px; }
+  .item[data-i="2"] .caption { top: 580px; left: calc(50.6596% - 164px); width: 328px; }
+  .item[data-i="3"] .caption { top: 867px; left: calc(53.8259% - 174.5px); width: 349px; height: 44px; }
+  .item[data-i="4"] .caption { top: 1170px; left: calc(50.1319% - 163.5px); width: 327px; }
+
+  /* Logo stacked above the copyright, centred. */
+  .root .footer {
+    top: 1236px;
+    flex-direction: column;
+    padding: 60px 50px 49px;
+  }
+
+  .root .footer img {
+    width: 51px;
+    height: 51px;
+  }
+
+  .root .footer p {
+    flex: none;
+  }
+}

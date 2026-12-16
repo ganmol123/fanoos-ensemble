@@ -1,0 +1,121 @@
+/* Logo at the top, heading in the middle, home icon at the bottom of one screen. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  padding: 30px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.logo {
+  flex: none;
+  width: 45px;
+  height: 45px;
+  animation: logo-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Framer keeps a 30px gap + 63px empty row under the heading. */
+.content {
+  flex: none;
+  width: 600px;
+  max-width: 100%;
+  padding-bottom: 93px;
+}
+
+.title {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -3.8px;
+  line-height: 1.2em;
+  text-align: center;
+  color: rgb(0, 17, 34);
+  white-space: pre-wrap;
+  /* Framer spring: stiffness 400, damping 20, delay 0.15s (slight overshoot). */
+  animation: pop-in 0.6s linear 0.15s both;
+}
+
+.home {
+  flex: none;
+  display: block;
+  width: 60px;
+  height: 60px;
+  animation: fade-in 0.3s ease-out 0.3s both;
+}
+
+.home img {
+  width: 60px;
+  height: 60px;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotate(-180deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  17% {
+    opacity: 0.85;
+    transform: scale(0.985);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.012);
+  }
+  33% {
+    transform: scale(1.015);
+  }
+  50% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(0.997);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .title,
+  .home {
+    animation: none;
+  }
+}
+
+/* Tablet and phone share one variant on the live site. */
+@media (max-width: 1199.98px) {
+  .content {
+    width: 310px;
+  }
+
+  .title {
+    font-size: 40px;
+    letter-spacing: -2.2px;
+    line-height: 1em;
+  }
+}

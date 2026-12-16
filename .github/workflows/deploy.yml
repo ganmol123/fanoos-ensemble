@@ -1,0 +1,66 @@
+# Builds the static site and publishes `out/` to GitHub Pages on every push to main.
+#
+# One-time setup in the repository:
+#   - Settings > Pages > Build and deployment > Source: "GitHub Actions".
+#   - Settings > Secrets and variables > Actions > Variables > New repository variable:
+#     NEXT_PUBLIC_CONTACT_ENDPOINT = https://formspree.io/f/<form id>
+#     (a variable, not a secret: the endpoint ends up in the public JavaScript anyway).
+# The custom domain is set in Settings > Pages, not with a CNAME file: GitHub ignores
+# CNAME files when a workflow like this one publishes the site.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits rather than cancelling a running deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check the contact form endpoint is set
+        run: |
+          if [ -z "$NEXT_PUBLIC_CONTACT_ENDPOINT" ]; then
+            echo "::error::Set the NEXT_PUBLIC_CONTACT_ENDPOINT repository variable (Settings > Secrets and variables > Actions > Variables)."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,98 @@
+/*
+ * /bio-* pages. Same column as the top of /the-ensemble: main already has 94px
+ * top padding for the fixed header; the extra top padding puts the photo where
+ * Framer has it (y=115/118/116).
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  width: 700px;
+  max-width: 100%;
+  padding: 21px 50px 50px;
+}
+
+.photo {
+  flex: none;
+  width: 450px;
+  height: 290px;
+  object-fit: cover;
+}
+
+.text {
+  width: 100%;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  /* em, not unitless: Chrome rounds 1.4em lines like Framer (25.203px vs 25.1875px). */
+  line-height: 1.4em;
+  text-align: center;
+  color: #fff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  /* Framer leaves will-change on its appear targets; the own layer changes text rasterisation. */
+  will-change: transform;
+}
+
+.text h1 {
+  font: inherit;
+}
+
+/* One blank line before each paragraph, as the live <br><br>. */
+.text p {
+  /* One 25.2px blank line. 25.21px because Chrome truncates margins to 1/64px
+     (25.1875) but rounds line boxes (25.203); this keeps lines on Framer's grid. */
+  margin-top: 25.21px;
+}
+
+.trailing {
+  padding-bottom: 25.21px;
+}
+
+/* Footer has margin: 0 auto, which would shrink it in this flex column. */
+.page .footer {
+  width: 100%;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .page {
+    padding-bottom: 3px;
+  }
+
+  .header {
+    padding-top: 24px;
+  }
+
+  .photo {
+    width: 748px;
+    height: auto;
+    aspect-ratio: 2.1 / 1;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .page {
+    gap: 24px;
+    padding-bottom: 7px;
+  }
+
+  .header {
+    padding: 22px 30px 0;
+  }
+
+  .photo {
+    width: 362px;
+    height: 210px;
+  }
+}

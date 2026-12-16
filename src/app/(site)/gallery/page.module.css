@@ -1,0 +1,136 @@
+/*
+ * Gallery: four photo tickers in a 1000px column, then the footer.
+ * Live root: flex column, gap 5px, padding 128px 0 (measured from y=0, so 34px here
+ * below the 94px header).
+ */
+.page {
+  background: #000;
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 34px 0 128px;
+}
+
+.section {
+  flex: none;
+  width: 1000px;
+  max-width: 100%;
+  padding: 50px;
+  background: #000;
+}
+
+/* Clips the tickers where they overflow the column (visible at 810 and 375). */
+.rows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+/* Ticker box: photos are centred vertically and cropped to it. */
+.row .ticker {
+  flex: none;
+  width: 907px;
+  height: 200px;
+  padding: 10px;
+}
+
+.row .tickerFirst {
+  width: 901px;
+  height: 184px;
+}
+
+.photo {
+  position: relative;
+  border-radius: 12px;
+  transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.photo:hover {
+  transform: scale(1.1);
+}
+
+.square {
+  border-radius: 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.root .footer {
+  flex: none;
+  width: 1200px;
+  max-width: 100%;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transition: none;
+  }
+}
+
+/*
+ * Phone: the live root is max(593px, 100vh) tall and its content overflows it; the
+ * footer is 41% of the root's content box (so it depends on the viewport height:
+ * 264px at 900px). Reproduced with the same formula.
+ */
+@media (max-width: 809.98px) {
+  .root {
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .section {
+    width: 390px;
+    padding: 0 50px;
+  }
+
+  .rows {
+    gap: 23px;
+    padding: 33px 0;
+  }
+
+  .row .ticker,
+  .row .tickerFirst {
+    width: 294px;
+  }
+
+  /* Logo at the top, copyright centred in the rest (above a 21px empty spacer). */
+  .root .footer {
+    flex-direction: column;
+    width: 390px;
+    height: calc(0.41 * (max(593px, 100vh) - 256px));
+    padding: 0 0 21px;
+  }
+
+  .root .footer img {
+    width: 37px;
+    height: 37px;
+  }
+
+  .root .footer p {
+    flex: none;
+    margin: auto 0;
+  }
+}

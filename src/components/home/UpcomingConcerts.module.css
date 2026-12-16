@@ -1,0 +1,123 @@
+/* Departs from live (which stacks the cards in one column at every width):
+   desktop = one row of four, tablet = 2x2, phone = one column. At 1200px the cards are
+   270px, just wide enough for "Tenaska Center | Mammel" (206px) on one line. */
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 320px));
+  justify-content: center;
+  gap: 24px;
+  padding: 38px 24px 39px;
+}
+
+/* Grid rows stretch the cards to equal heights; the button sits on the bottom edge. */
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow:
+    rgba(0, 0, 0, 0.05) 0px 0.796192px 2.38858px -0.625px,
+    rgba(0, 0, 0, 0.05) 0px 2.41451px 7.24352px -1.25px,
+    rgba(0, 0, 0, 0.05) 0px 6.38265px 19.148px -1.875px,
+    rgba(0, 0, 0, 0.05) 0px 20px 60px -2.5px;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 178;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 30px;
+}
+
+.title {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  color: rgb(0, 17, 34);
+}
+
+.details p {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(102, 102, 102);
+  white-space: pre-line;
+}
+
+.date,
+.city {
+  font-weight: 700;
+}
+
+.venue {
+  font-weight: 800;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 40px;
+  margin-top: auto;
+  border-radius: 8px;
+  background: rgb(34, 34, 34);
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  box-shadow:
+    rgba(0, 0, 0, 0.15) 0px 0.706592px 0.706592px -0.625px,
+    rgba(0, 0, 0, 0.14) 0px 1.80656px 1.80656px -1.25px,
+    rgba(0, 0, 0, 0.14) 0px 3.62176px 3.62176px -1.875px,
+    rgba(0, 0, 0, 0.13) 0px 6.8656px 6.8656px -2.5px,
+    rgba(0, 0, 0, 0.1) 0px 13.6468px 13.6468px -3.125px,
+    rgba(0, 0, 0, 0.05) 0px 30px 30px -3.75px;
+}
+
+.photo {
+  flex: none;
+}
+
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .list {
+    grid-template-columns: repeat(2, 320px);
+    padding: 19px 0;
+  }
+}
+
+/* Phone: one column of 320px cards with a shorter photo strip, so the four cards
+   take about 1450px instead of 1800px. */
+@media (max-width: 809.98px) {
+  .list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding: 38px 0 39px;
+  }
+
+  .card {
+    width: 320px;
+  }
+
+  .photo {
+    height: 120px;
+    aspect-ratio: auto;
+  }
+}

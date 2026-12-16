@@ -1,0 +1,286 @@
+/* Home. Sections are flex items so phone can reorder them like the live site. */
+.page {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Hero: title, stage photo, intro line. */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11px 0 111px;
+  order: 1;
+}
+
+.title {
+  font-family: var(--font-bodoni), "Libre Bodoni", serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -3.4px;
+  color: var(--gold);
+  text-align: center;
+  white-space: pre-wrap;
+}
+
+.t1 {
+  font-size: 49px;
+}
+
+.tbr {
+  font-size: 72px;
+}
+
+.t2 {
+  font-size: 32px;
+}
+
+.heroImage {
+  width: 791px;
+  margin-top: 49px;
+}
+
+.heroImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 791 / 548;
+  object-fit: cover;
+}
+
+.intro {
+  width: 896px;
+  margin-top: 51px;
+}
+
+.intro p {
+  font-family: var(--font-lexend), "Lexend", sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgb(237, 232, 232);
+  text-align: center;
+}
+
+/* YouTube video */
+.video {
+  order: 2;
+  display: flex;
+  justify-content: center;
+  padding: 47px 0;
+}
+
+.video iframe {
+  display: block;
+  width: 952px;
+  height: 519px;
+  border: 0;
+}
+
+.quotes {
+  order: 3;
+}
+
+/* Album ("Recordings") */
+.album {
+  order: 4;
+  display: flex;
+  justify-content: center;
+  scroll-margin-top: 100px;
+}
+
+.albumBox {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  width: 1000px;
+  padding: 20px;
+  background: rgb(5, 5, 5);
+}
+
+.albumCover {
+  flex: none;
+  width: 440px;
+  height: 367px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.albumCover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.albumTitle {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Upcoming concerts above Past Concerts at every width (live shows Past first on
+   desktop and tablet). */
+.upcoming {
+  order: 5;
+  scroll-margin-top: 202px;
+}
+
+.past {
+  order: 6;
+  /* 60px from the past-concert cards to the Contact heading (live: 37px). Phone keeps
+     its own spacing (reset below). */
+  padding-bottom: 23px;
+}
+
+.contact {
+  order: 7;
+}
+
+.page .footer {
+  order: 8;
+}
+
+/* Tablet */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .hero {
+    padding: 15px 0 63px;
+  }
+
+  .t2 {
+    font-size: 46px;
+  }
+
+  .heroImage {
+    width: calc(100% - 92px);
+    margin-top: 22px;
+  }
+
+  .intro {
+    width: calc(100% - 216px);
+    margin-top: 25px;
+  }
+
+  .video {
+    padding: 80px 0;
+  }
+
+  .video iframe {
+    width: calc(100% - 58px);
+    height: auto;
+    aspect-ratio: 752 / 410;
+  }
+
+  .album {
+    padding: 60px 40px;
+  }
+
+  .albumBox {
+    width: 100%;
+  }
+
+  .albumCover {
+    width: 305px;
+    height: 254px;
+  }
+
+  .albumTitle {
+    max-width: 140px;
+  }
+}
+
+/* Phone */
+@media (max-width: 809.98px) {
+  .hero {
+    padding: 1px 0 11px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .t1 {
+    font-size: 36px;
+  }
+
+  .t2 {
+    font-size: 23px;
+  }
+
+  .heroImage {
+    width: calc(100% - 27px);
+    margin-top: 25px;
+  }
+
+  .intro {
+    width: calc(100% - 70px);
+    margin-top: 52px;
+  }
+
+  .intro p {
+    font-size: 14px;
+  }
+
+  .video {
+    padding: 57px 0;
+  }
+
+  .video iframe {
+    width: calc(100% - 14px);
+    height: auto;
+    aspect-ratio: 361 / 197;
+  }
+
+  /* Phone order: video, album, quotes, upcoming, past, contact. */
+  .album {
+    order: 3;
+    padding: 11px;
+  }
+
+  .quotes {
+    order: 4;
+  }
+
+  .past {
+    padding-bottom: 0;
+  }
+
+  /* Phone polish (departs from live): cover stacked above a centred title. */
+  .albumBox {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding: 21px 20px 22px;
+  }
+
+  .albumCover {
+    /* Desktop's 440:367 crop, rounded to whole pixels so content below stays on the grid. */
+    width: 260px;
+    height: 217px;
+  }
+
+  .albumTitle {
+    text-align: center;
+  }
+
+  /* Footer: logo centred above the copyright line. */
+  .page .footer {
+    flex-direction: column;
+    padding: 50px 0 71px;
+  }
+
+  .page .footer img {
+    width: 61px;
+    height: 61px;
+  }
+
+  .page .footer p {
+    flex: none;
+  }
+}

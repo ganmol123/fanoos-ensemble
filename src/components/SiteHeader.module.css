@@ -1,0 +1,239 @@
+/* Social bar: fixed, 30px, icons right-aligned with 15px gaps. */
+.social {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: #000;
+  z-index: 20;
+}
+
+.socialIcons {
+  position: absolute;
+  top: 8px;
+  right: 19px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.socialIcons a,
+.socialIcons img {
+  display: block;
+}
+
+.socialIcons img {
+  object-fit: cover;
+}
+
+/* The YouTube icon sits 1px lower than the square icons. */
+.socialIcons a[aria-label="YouTube"] {
+  margin-top: 1px;
+}
+
+.nav {
+  position: fixed;
+  top: 30px;
+  left: 0;
+  right: 0;
+  background: #000;
+  z-index: 20;
+}
+
+.bar {
+  position: relative;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 20px;
+  box-shadow: inset 0 -1px 0 #151515;
+}
+
+.logo {
+  position: absolute;
+  left: 20px;
+  top: 13px;
+  width: 39px;
+  height: 39px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.logo img {
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
+}
+
+.links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.link {
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 30px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.active {
+  text-decoration: underline;
+}
+
+/* Hamburger and dropdown: styled here, shown only by the phone toggles below. */
+.burger {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.burger span {
+  position: absolute;
+  left: 12px;
+  width: 20px;
+  height: 2px;
+  border-radius: 10px;
+  background: #999;
+  transition:
+    transform 0.3s ease,
+    top 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.barTop {
+  top: 11px;
+}
+
+.barMid {
+  top: 21px;
+}
+
+.barBottom {
+  top: 31px;
+}
+
+.nav[data-open] .barTop {
+  top: 21px;
+  transform: rotate(45deg);
+}
+
+.nav[data-open] .barMid {
+  opacity: 0;
+}
+
+.nav[data-open] .barBottom {
+  top: 21px;
+  transform: rotate(-45deg);
+}
+
+.menu {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu .link {
+  display: block;
+  height: 30px;
+  line-height: 30px;
+}
+
+/* Tablet: same layout as desktop, icons sit further from the edge. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .socialIcons {
+    right: 27px;
+  }
+}
+
+/* 810-879px: at 15px with 20px gaps the nine links run into the logo (live overlaps
+   "Home" with it up to 855px), so they shrink slightly here. Departs from live. */
+@media (min-width: 810px) and (max-width: 879.98px) {
+  .links {
+    gap: 16px;
+  }
+
+  .links .link {
+    font-size: 14px;
+  }
+}
+
+/* Phone: hamburger menu. */
+@media (max-width: 809.98px) {
+  .socialIcons {
+    right: 13px;
+  }
+  .links {
+    display: none;
+  }
+  .bar {
+    box-shadow: none;
+  }
+  .nav {
+    box-shadow: inset 0 -1px 0 #151515;
+  }
+  .burger {
+    display: block;
+  }
+  .nav[data-open] .menu {
+    display: flex;
+  }
+}
+
+/* News & Press and Videos have their own phone breakpoints on live (864 and 868px),
+   so the same toggles apply a little wider there. data-bp is set from the route. */
+@media (min-width: 810px) and (max-width: 863.98px) {
+  [data-bp="864"] .socialIcons {
+    right: 13px;
+  }
+  [data-bp="864"] .links {
+    display: none;
+  }
+  [data-bp="864"] .bar {
+    box-shadow: none;
+  }
+  .nav[data-bp="864"] {
+    box-shadow: inset 0 -1px 0 #151515;
+  }
+  [data-bp="864"] .burger {
+    display: block;
+  }
+  .nav[data-bp="864"][data-open] .menu {
+    display: flex;
+  }
+}
+
+@media (min-width: 810px) and (max-width: 867.98px) {
+  [data-bp="868"] .socialIcons {
+    right: 13px;
+  }
+  [data-bp="868"] .links {
+    display: none;
+  }
+  [data-bp="868"] .bar {
+    box-shadow: none;
+  }
+  .nav[data-bp="868"] {
+    box-shadow: inset 0 -1px 0 #151515;
+  }
+  [data-bp="868"] .burger {
+    display: block;
+  }
+  .nav[data-bp="868"][data-open] .menu {
+    display: flex;
+  }
+}

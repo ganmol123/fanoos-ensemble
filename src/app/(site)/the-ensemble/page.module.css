@@ -1,0 +1,226 @@
+/*
+ * /the-ensemble. A centred column: banner + intro, the member-card ticker, the
+ * history text, footer. main already has 94px top padding for the fixed header;
+ * the extra top padding below puts the banner where Framer has it (y=115/118/116).
+ */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.intro,
+.about {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  width: 700px;
+  max-width: 100%;
+  padding: 50px;
+}
+
+.intro {
+  padding-top: 21px;
+}
+
+.banner {
+  flex: none;
+  width: 622px;
+  height: 354px;
+  object-fit: cover;
+}
+
+.text {
+  width: 100%;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  /* em, not unitless: Chrome rounds 1.4em lines like Framer (25.203px vs 25.1875px). */
+  line-height: 1.4em;
+  text-align: center;
+  color: #fff;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  /* Framer leaves will-change on its appear targets; the own layer changes text rasterisation. */
+  will-change: transform;
+}
+
+/* One blank line between paragraphs, as the live <br><br>. */
+.text p + p {
+  /* One 25.2px blank line. 25.21px because Chrome truncates margins to 1/64px
+     (25.1875) but rounds line boxes (25.203); this keeps lines on Framer's grid. */
+  margin-top: 25.21px;
+}
+
+/* Member cards: Framer Ticker, 100px/s to the left, pauses on hover, faded edges. */
+.ticker {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 1205px;
+  height: 350px;
+  padding: 10px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* One set = 4 cards x (285px + 10px gap) = 1180px, at 100px/s. */
+  animation: tick 11.8s linear infinite;
+  will-change: transform;
+}
+
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes tick {
+  to {
+    transform: translateX(-1180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}
+
+.track li {
+  flex: none;
+  width: 285px;
+  height: 349px;
+}
+
+.track li.tall {
+  height: 350px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 18px 40px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-weight: 400;
+  white-space: pre;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(34, 34, 34);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.photo {
+  flex: none;
+  width: 266px;
+  height: 275px;
+  border-radius: 10px;
+  object-fit: cover;
+  transition: opacity 0.4s ease-out;
+}
+
+.more,
+.name,
+.role {
+  line-height: 1.2em;
+}
+
+.more {
+  display: none;
+  flex: none;
+  font-size: 15px;
+  color: rgb(250, 250, 250);
+}
+
+.card:hover .more {
+  display: block;
+}
+
+.card:hover .photo {
+  opacity: 0.3;
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  text-align: center;
+}
+
+.name {
+  font-size: 20px;
+}
+
+.role {
+  font-size: 12px;
+}
+
+/* Footer has margin: 0 auto, which would shrink it in this flex column. */
+.page .footer {
+  width: 100%;
+}
+
+/* Tablet: 3px page padding top/bottom, wide 2.1:1 banner. */
+@media (min-width: 810px) and (max-width: 1199.98px) {
+  .page {
+    padding-bottom: 3px;
+  }
+
+  .intro {
+    padding-top: 24px;
+  }
+
+  .banner {
+    width: 748px;
+    height: auto;
+    aspect-ratio: 2.1 / 1;
+  }
+}
+
+/* Phone: 24px gaps between sections, 30px side padding, 7px page padding. */
+@media (max-width: 809.98px) {
+  .page {
+    gap: 24px;
+    padding-bottom: 7px;
+  }
+
+  .intro,
+  .about {
+    padding: 0 30px;
+  }
+
+  .intro {
+    padding-top: 22px;
+  }
+
+  .banner {
+    width: 362px;
+    height: 210px;
+  }
+}

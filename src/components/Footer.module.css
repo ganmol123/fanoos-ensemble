@@ -1,0 +1,46 @@
+.footer {
+  display: flex;
+  align-items: center;
+  /* Auto margins shrink a flex item to its content; keep the full width. */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px;
+  background: #000;
+}
+
+.wide {
+  max-width: none;
+}
+
+.logo {
+  flex: none;
+  width: 129px;
+  height: 129px;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.copy {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-inter), "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  color: rgb(230, 230, 230);
+  white-space: nowrap;
+}
+
+@media (max-width: 1199.98px) {
+  .footer {
+    max-width: none;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .logo {
+    width: 60px;
+    height: 60px;
+  }
+}

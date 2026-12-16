@@ -1,0 +1,67 @@
+.root {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Framer Ticker fade: transparent at the ends, solid from 12.5% to 87.5%. */
+.fade {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12.5%, #000 87.5%, transparent 100%);
+}
+
+.track {
+  flex: none;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+
+/* One repeat of the children; the trailing padding is the gap before the next repeat. */
+.set {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+}
+
+.set > * {
+  flex-shrink: 0;
+}
+
+.track[data-running] {
+  animation: marquee-left var(--marquee-duration) linear infinite;
+}
+
+.track[data-running][data-direction="right"] {
+  animation-name: marquee-right;
+}
+
+.pause:hover .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--marquee-period)));
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(calc(-1 * var(--marquee-period)));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track[data-running] {
+    animation: none;
+  }
+}
