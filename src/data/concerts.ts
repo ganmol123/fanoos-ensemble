@@ -16,7 +16,7 @@ export type UpcomingConcert = {
   image: string;
   /**
    * Which part of the photo stays in view when the card crops it (CSS object-position).
-   * The phone crop is a short strip, so aim at the faces, e.g. "50% 30%". Default: centre.
+   * The frame is 16:10, so only photos far from that shape lose much. Default: centre.
    */
   imagePosition?: string;
 };

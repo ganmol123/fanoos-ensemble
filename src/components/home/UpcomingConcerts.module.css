@@ -23,11 +23,13 @@
     rgba(0, 0, 0, 0.05) 0px 20px 60px -2.5px;
 }
 
+/* 16:10 at every width. The concert photos are 1.50-1.79 wide, so the group portraits
+   keep heads and feet; only the wide stage/hall shots lose a little at the sides. */
 .photo {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 320 / 178;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: 20px 20px 0 0;
 }
@@ -101,8 +103,7 @@
   }
 }
 
-/* Phone: one column of 320px cards with a shorter photo strip, so the four cards
-   take about 1450px instead of 1800px. */
+/* Phone: one column of 320px cards. */
 @media (max-width: 809.98px) {
   .list {
     display: flex;
@@ -114,10 +115,5 @@
 
   .card {
     width: 320px;
-  }
-
-  .photo {
-    height: 120px;
-    aspect-ratio: auto;
   }
 }
